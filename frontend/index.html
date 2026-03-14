@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetinaScan AI — Diabetic Retinopathy Detection</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="noise"></div>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo">
+      <div class="logo-orb">
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="url(#lg1)" stroke-width="2"/><circle cx="20" cy="20" r="8" fill="url(#lg2)"/><circle cx="20" cy="20" r="3" fill="#fff"/><defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#38bdf8" stop-opacity=".4"/><stop offset="1" stop-color="#818cf8" stop-opacity=".4"/></linearGradient></defs></svg>
+      </div>
+      <span>RetinaScan<strong>AI</strong></span>
+    </div>
+    <nav class="header-right">
+      <span class="badge">Beta</span>
+      <span class="header-note">For clinical screening use only</span>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── Hero ── -->
+    <section class="hero">
+      <div class="hero-label">AI-Powered Fundus Analysis</div>
+      <h1>Detect Diabetic<br/><span class="grad">Retinopathy</span> Instantly</h1>
+      <p>Upload fundus photographs of both eyes. Our deep learning model classifies severity across five internationally recognised DR grades.</p>
+    </section>
+
+    <!-- ── Upload cards ── -->
+    <section class="upload-section">
+      <div class="upload-grid">
+
+        <!-- Right eye -->
+        <div class="eye-card" id="card-right">
+          <div class="card-header">
+            <div class="eye-dot right-dot"></div>
+            <span class="eye-name">RIGHT EYE</span>
+            <span class="eye-abbr">OD · Oculus Dexter</span>
+          </div>
+          <div class="drop-zone" id="drop-right"
+               onclick="document.getElementById('input-right').click()"
+               ondragover="onDragOver(event,'right')"
+               ondragleave="onDragLeave('right')"
+               ondrop="onDrop(event,'right')">
+            <div class="dz-idle" id="idle-right">
+              <div class="dz-icon">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="currentColor" opacity=".4"/><circle cx="35" cy="14" r="2" fill="currentColor" opacity=".6"/></svg>
+              </div>
+              <p class="dz-title">Drop fundus image here</p>
+              <p class="dz-sub">or <span class="dz-link">browse files</span></p>
+              <p class="dz-hint">PNG · JPG · TIFF up to 20 MB</p>
+            </div>
+            <img id="preview-right" class="preview" alt="Right eye preview" />
+          </div>
+          <input type="file" id="input-right" accept="image/*" hidden onchange="onFileSelect(event,'right')" />
+          <button class="remove-btn" id="remove-right" onclick="removeImage('right')">
+            <svg viewBox="0 0 16 16" fill="none" width="12"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Remove image
+          </button>
+        </div>
+
+        <!-- Left eye -->
+        <div class="eye-card" id="card-left">
+          <div class="card-header">
+            <div class="eye-dot left-dot"></div>
+            <span class="eye-name">LEFT EYE</span>
+            <span class="eye-abbr">OS · Oculus Sinister</span>
+          </div>
+          <div class="drop-zone" id="drop-left"
+               onclick="document.getElementById('input-left').click()"
+               ondragover="onDragOver(event,'left')"
+               ondragleave="onDragLeave('left')"
+               ondrop="onDrop(event,'left')">
+            <div class="dz-idle" id="idle-left">
+              <div class="dz-icon">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="currentColor" opacity=".4"/><circle cx="35" cy="14" r="2" fill="currentColor" opacity=".6"/></svg>
+              </div>
+              <p class="dz-title">Drop fundus image here</p>
+              <p class="dz-sub">or <span class="dz-link">browse files</span></p>
+              <p class="dz-hint">PNG · JPG · TIFF up to 20 MB</p>
+            </div>
+            <img id="preview-left" class="preview" alt="Left eye preview" />
+          </div>
+          <input type="file" id="input-left" accept="image/*" hidden onchange="onFileSelect(event,'left')" />
+          <button class="remove-btn" id="remove-left" onclick="removeImage('left')">
+            <svg viewBox="0 0 16 16" fill="none" width="12"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Remove image
+          </button>
+        </div>
+
+      </div><!-- /upload-grid -->
+
+      <!-- Analyse button -->
+      <div class="cta-wrap">
+        <button class="cta-btn" id="cta-btn" onclick="runAnalysis()" disabled>
+          <span class="cta-inner">
+            <span class="cta-icon">
+              <svg viewBox="0 0 20 20" fill="none" width="18"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span id="cta-label">Analyse Images</span>
+          </span>
+          <span class="cta-spinner" id="cta-spinner"></span>
+        </button>
+        <p class="cta-note">Upload at least one fundus image to continue</p>
+      </div>
+
+    </section><!-- /upload-section -->
+
+    <!-- ── Results ── -->
+    <section class="results-section" id="results-section">
+      <div class="results-header">
+        <h2>Analysis Results</h2>
+        <button class="new-btn" onclick="resetAll()">↩ New Analysis</button>
+      </div>
+
+      <div class="results-grid" id="results-grid">
+        <!-- injected by JS -->
+      </div>
+
+      <!-- DR grading scale -->
+      <div class="scale-card">
+        <p class="scale-title">DR Severity Scale Reference</p>
+        <div class="scale-bars">
+          <div class="scale-item"><div class="sb" style="background:#22c55e"></div><span>Grade 0 — No DR</span></div>
+          <div class="scale-item"><div class="sb" style="background:#84cc16"></div><span>Grade 1 — Mild</span></div>
+          <div class="scale-item"><div class="sb" style="background:#eab308"></div><span>Grade 2 — Moderate</span></div>
+          <div class="scale-item"><div class="sb" style="background:#f97316"></div><span>Grade 3 — Severe</span></div>
+          <div class="scale-item"><div class="sb" style="background:#ef4444"></div><span>Grade 4 — Proliferative</span></div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <svg viewBox="0 0 20 20" fill="none" width="16" style="flex-shrink:0;margin-top:2px"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 5v4m0 3v.5" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <p><strong>Medical Disclaimer:</strong> RetinaScan AI is a screening aid only and does not constitute a medical diagnosis. All results must be reviewed by a qualified ophthalmologist before any clinical decisions are made. Results may be affected by image quality.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>RetinaScan AI · Deep learning diabetic retinopathy screening · Not FDA/CE approved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

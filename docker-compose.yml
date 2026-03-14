@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: dr-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend/model_weights.pth:/app/model_weights.pth:ro
+    environment:
+      - MODEL_PATH=/app/model_weights.pth
+      - PORT=8080
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: dr-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy

@@ -1,0 +1,34 @@
+# Virtual environment (NEVER commit)
+backend/venv/
+venv/
+.venv/
+env/
+
+# Model weights (large binary)
+backend/model.pkl
+*.pkl
+*.pth
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Env vars
+.env
+.env.local
+
+# Docker
+.dockerignore
+
+# IDE (keep .vscode/ so team shares settings)
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
